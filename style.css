@@ -1,0 +1,324 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.scene {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: #07152f;
+    transition: background 1.5s ease;
+}
+
+/* Sky */
+
+.sky {
+    position: absolute;
+    width: 100%;
+    height: 75%;
+    background: linear-gradient(
+        to bottom,
+        #020617,
+        #172554,
+        #334155
+    );
+    transition: background 1.5s ease;
+}
+
+/* Sun */
+
+.sun {
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: #ffcf33;
+    box-shadow: 0 0 60px #ffb700;
+    top: 15%;
+    right: 20%;
+    opacity: 0;
+    transition: 1.5s ease;
+}
+
+/* Moon */
+
+.moon {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #f8fafc;
+    box-shadow: 0 0 45px #dbeafe;
+    top: 15%;
+    right: 20%;
+    opacity: 1;
+    transition: opacity 1.5s ease;
+}
+
+.moon-shadow {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    background: #172554;
+    border-radius: 50%;
+    top: -10px;
+    left: 22px;
+}
+
+/* Stars */
+
+.stars span {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+}
+
+.stars span:nth-child(1) { top: 15%; left: 10%; }
+.stars span:nth-child(2) { top: 25%; left: 30%; }
+.stars span:nth-child(3) { top: 10%; left: 50%; }
+.stars span:nth-child(4) { top: 40%; left: 65%; }
+.stars span:nth-child(5) { top: 20%; left: 80%; }
+.stars span:nth-child(6) { top: 50%; left: 20%; }
+.stars span:nth-child(7) { top: 35%; left: 45%; }
+.stars span:nth-child(8) { top: 12%; left: 90%; }
+.stars span:nth-child(9) { top: 55%; left: 75%; }
+.stars span:nth-child(10) { top: 30%; left: 5%; }
+
+.stars span {
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+.stars span:nth-child(even) {
+    animation-delay: 1s;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* Clouds */
+
+.cloud {
+    position: absolute;
+    width: 150px;
+    height: 45px;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.5;
+    animation: moveClouds 15s linear infinite;
+}
+
+@keyframes moveClouds {
+    from {
+        transform: translateX(-400px);
+    }
+
+    to {
+        transform: translateX(110vw);
+    }
+}
+
+.cloud-one {
+    top: 35%;
+    left: 15%;
+}
+
+/* .cloud-two {
+    top: 25%;
+    right: 35%;
+    transform: scale(0.7);
+} */
+
+.cloud-two {
+    top: 25%;
+    right: 35%;
+    animation: moveSmallCloud 18s linear infinite;
+}
+
+@keyframes moveSmallCloud {
+    from {
+        transform: translateX(-1000px) scale(0.7);
+    }
+
+    to {
+        transform: translateX(110vw) scale(0.7);
+    }
+}
+
+/* Mountains */
+
+.mountains {
+    position: absolute;
+    bottom: 25%;
+    width: 100%;
+}
+
+.mountain {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 220px solid transparent;
+    border-right: 220px solid transparent;
+    border-bottom: 250px solid #14532d;
+}
+
+.mountain-one {
+    left: 5%;
+}
+
+.mountain-two {
+    right: 5%;
+    border-bottom-color: #166534;
+}
+
+/* Ground */
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 30%;
+    background: #052e16;
+    transition: background 1.5s ease;
+    border-radius: 50% 50% 0 0 / 10% 10% 0 0;
+}
+
+/* Plants */
+
+.plants {
+    position: absolute;
+    top: -55px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    font-size: 45px;
+    
+}
+
+/* Grass */
+
+.grass {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 35px;
+    /* background: #166534; */
+
+    background: linear-gradient(
+        to bottom,
+        #38bdf8,
+        #e0f2fe,
+        #0284c7
+    );
+
+    /* border-radius: 50%; */
+    filter: blur(3px);
+
+    background-size: 100% 200%;
+
+    animation: flowingWater 2s linear infinite;
+    
+}
+@keyframes flowingWater {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 200%;
+    }
+}
+
+/* Toggle */
+
+.toggle-container {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    z-index: 10;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 65px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #334155;
+    border-radius: 30px;
+    transition: 0.4s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    left: 4px;
+    bottom: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+input:checked + .slider {
+    background: #f59e0b;
+}
+
+input:checked + .slider::before {
+    transform: translateX(31px);
+}
+
+/* Text */
+
+.scene-text {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    z-index: 5;
+}
+
+.scene-text h1 {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.scene-text p {
+    font-size: 17px;
+}

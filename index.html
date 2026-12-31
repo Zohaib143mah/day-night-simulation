@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day & Night Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="scene night" id="scene">
+
+        <!-- Sky -->
+        <div class="sky" id="sky">
+
+            <!-- Sun -->
+            <div class="sun" id="sun"></div>
+
+            <!-- Moon -->
+            <div class="moon" id="moon">
+                <div class="moon-shadow"></div>
+            </div>
+
+            <!-- Stars -->
+            <div class="stars" id="stars">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+            </div>
+
+            <!-- Clouds -->
+            <div class="cloud cloud-one" id="clouds"></div>
+            <div class="cloud cloud-two" id="clouds"></div>
+
+        </div>
+
+        <!-- Mountains -->
+        <div class="mountains">
+            <div class="mountain mountain-one"></div>
+            <div class="mountain mountain-two"></div>
+        </div>
+
+        <!-- Ground -->
+        <div class="ground" id="ground">
+
+            <!-- Waterfall -->
+            <!-- <div class="waterfall"></div> -->
+
+            <!-- Plants -->
+            <div class="plants">
+                <span>🌲</span>
+                <span>🌳</span>
+                <span>🌿</span>
+                <span>🌲</span>
+                <span>🌳</span>
+            </div>
+
+            <!-- Grass -->
+            <div class="grass" id="grass"></div>
+
+        </div>
+
+        <!-- Day Night Toggle -->
+        <div class="toggle-container">
+            <span>🌙</span>
+
+            <label class="switch">
+                <input type="checkbox" id="dayNightToggle">
+                <span class="slider"></span>
+            </label>
+
+            <span>☀️</span>
+        </div>
+
+        <!-- Heading -->
+        <div class="scene-text">
+            <h1 id="sceneTitle">Good Night</h1>
+            <p id="sceneDescription">Enjoy the peaceful night sky</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
